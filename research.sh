@@ -8,10 +8,10 @@ app_version="2.28.1"
 CMD="curl -s -u ${auth}"
 
 # TODO this should be input arg and/or config file
-srcode="XXXX"
-username="XXXX"
-password="XXXX"
-room_number="1"
+srcode=""${SRCODE}
+username="${LOGIN}"
+password="${PASSWORD}"
+room_number="$1"
 
 # retrieve vendor id using site registrastion code
 vendor_id=$($CMD "${initial_api_url}/get_vendor_via_srcode?srcode=${srcode}" | jq -r '.vendor_id')
